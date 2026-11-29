@@ -143,6 +143,56 @@ section{padding:75px 8%}
   color:#c3cce0;line-height:1.7;
 }
 .rules li:before{content:"✦";color:#92b8ff;margin-right:13px}
+
+/* REGISTRATION SECTION */
+.registration{
+  margin-top:70px;
+  padding:45px 25px;
+  border:1px solid #263956;
+  border-radius:22px;
+  background:linear-gradient(145deg,#101a30aa,#080d1aaa);
+  box-shadow:0 0 45px #789bff0a;
+}
+.registration-header{
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 35px;
+}
+.registration-header h2{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(30px,5vw,48px);
+  font-weight:500;
+  letter-spacing:-1.5px;
+}
+.registration-header h2 span{color:#9bbfff}
+.registration-header p{
+  color:#aab8d0;
+  line-height:1.8;
+  margin-top:15px;
+  font-size:14px;
+}
+.form-container{
+  width:100%;
+  max-width:850px;
+  margin:0 auto;
+  background:#fff;
+  border-radius:14px;
+  overflow:hidden;
+}
+.form-container iframe{
+  display:block;
+  width:100%;
+  height:2158px;
+  border:0;
+  background:#fff;
+}
+.registration-note{
+  text-align:center;
+  color:#8294b4;
+  font-size:12px;
+  line-height:1.8;
+  margin-top:20px;
+}
 .upcoming{
   margin-top:70px;padding:35px 0;
   border-top:1px solid #27344b;
@@ -153,6 +203,7 @@ footer{
   display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   color:#75839d;font-size:12px;
 }
+
 @media(max-width:750px){
   .hero{min-height:75vh;padding:100px 7% 70px}
   .jupiter{width:80vw;right:-40%;top:20%;opacity:.5}
@@ -160,6 +211,16 @@ footer{
   section{padding:65px 7%}
   .info{grid-template-columns:1fr;gap:10px}
   nav{padding:20px 7%}
+  .registration{
+    padding:30px 12px;
+    border-radius:16px;
+  }
+  .form-container{
+    border-radius:8px;
+  }
+  .form-container iframe{
+    height:2250px;
+  }
 }
 </style>
 </head>
@@ -202,7 +263,12 @@ footer{
       beauty or wonder of space. Let your words travel
       beyond Earth.
     </p>
-    <div class="status">Registration · Coming Soon</div>
+
+    <div class="status">Registration · Open</div>
+
+    <br>
+
+    <a href="#registration" class="btn">Register Now ↓</a>
   </div>
 
   <div class="info">
@@ -230,9 +296,35 @@ footer{
       <li>Entries must be original and created by the participant.</li>
       <li>Keep the tagline relevant to astronomy, space or the universe.</li>
       <li>Respect the announced word limit and submission guidelines.</li>
-      <li>Only submit entries through the official registration portal once it opens.</li>
+      <li>Submit your entry through the registration form below.</li>
       <li>Detailed rules and judging criteria will be announced with registration.</li>
     </ul>
+  </div>
+
+  <!-- GOOGLE FORM REGISTRATION -->
+  <div class="registration" id="registration">
+    <div class="registration-header">
+      <div class="eyebrow">Official Registration</div>
+      <h2>Join the <span>Challenge.</span></h2>
+      <p>
+        Ready to give the universe a voice?
+        Fill in the registration form below and submit your original tagline.
+      </p>
+    </div>
+
+    <div class="form-container">
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLSeD4w4jOCZ-ssmN-Ko8NjySfj-al4YcyQ8Q55_mf3hp-eEBxw/viewform?embedded=true"
+        title="Vyoma Tagline Competition Registration Form"
+        loading="lazy">
+        Loading registration form…
+      </iframe>
+    </div>
+
+    <p class="registration-note">
+      Your registration details and tagline will be submitted securely
+      through the official Vyoma Google Form.
+    </p>
   </div>
 
   <div class="upcoming">
