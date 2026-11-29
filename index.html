@@ -2,614 +2,685 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<font-family: 'DM Sans', sans-serif;meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Vyoma | Astronomy Society</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
+<style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-  background: #030610;
-  color: #f4f6ff;
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
+    background: #05070d;
+    color: #f5f5f7;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
 }
 
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(circle at 80% 15%, #192d56 0%, transparent 32%),
-    radial-gradient(circle at 15% 70%, #10162c 0%, transparent 35%),
-    #030610;
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(white 0.7px, transparent 1px);
+    background-size: 85px 85px;
+    opacity: 0.22;
 }
 
-.stars {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1px 1px at 10% 20%, #ffffffaa 50%, transparent),
-    radial-gradient(1px 1px at 30% 80%, #b8d5ffaa 50%, transparent),
-    radial-gradient(2px 2px at 75% 30%, #ffffff88 50%, transparent),
-    radial-gradient(1px 1px at 55% 55%, #ffffff99 50%, transparent),
-    radial-gradient(1px 1px at 90% 70%, #a9c6ffaa 50%, transparent),
-    radial-gradient(1px 1px at 22% 48%, #ffffff88 50%, transparent);
-  background-size: 350px 350px;
-  animation: stars 15s linear infinite alternate;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-@keyframes stars {
-  from { opacity: .45; }
-  to { opacity: .9; }
-}
+/* NAVIGATION */
 
 nav {
-  width: 100%;
-  padding: 25px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: absolute;
-  top: 0;
-  z-index: 10;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 7, 13, 0.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    z-index: 1000;
 }
 
 .logo {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 25px;
-  letter-spacing: 5px;
-  font-weight: 600;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: #ffffff;
 }
 
-.logo span { color: #8fbaff; }
-
-.navlinks {
-  display: flex;
-  gap: 30px;
-  list-style: none;
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
 }
 
-.navlinks a {
-  text-decoration: none;
-  color: #c1c9dd;
-  font-size: 13px;
-  transition: .3s;
+.nav-links a {
+    color: #b8bdca;
+    font-size: 14px;
+    transition: 0.3s;
 }
 
-.navlinks a:hover { color: white; }
+.nav-links a:hover {
+    color: #ffffff;
+}
+
+/* HERO */
 
 .hero {
-  min-height: 100vh;
-  padding: 140px 8% 80px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 8% 80px;
+    position: relative;
+    background:
+        radial-gradient(circle at 75% 50%, rgba(85, 100, 180, 0.12), transparent 40%),
+        linear-gradient(120deg, #05070d, #0b1020);
 }
 
-.hero-text {
-  position: relative;
-  z-index: 3;
-  max-width: 600px;
+.hero-content {
+    max-width: 650px;
+    z-index: 2;
 }
 
 .eyebrow {
-  color: #90baff;
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  font-size: 11px;
-  margin-bottom: 24px;
+    color: #9ba9ff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 25px;
 }
 
-h1 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(48px, 8vw, 94px);
-  line-height: 1.04;
-  letter-spacing: -4px;
-  font-weight: 500;
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 9vw, 110px);
+    line-height: 1;
+    font-weight: 500;
+    margin-bottom: 25px;
 }
 
-h1 span {
-  color: #91baff;
+.hero h1 span {
+    color: #a9b6ff;
 }
 
-.hero-text p {
-  color: #a8b4ce;
-  line-height: 1.9;
-  max-width: 450px;
-  margin-top: 25px;
-  font-size: 15px;
+.hero p {
+    max-width: 540px;
+    color: #aab0c1;
+    font-size: 17px;
+    line-height: 1.8;
 }
 
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 32px;
+.hero-buttons {
+    margin-top: 35px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
 .btn {
-  padding: 14px 23px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-size: 13px;
-  transition: .3s;
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 40px;
+    font-size: 14px;
+    transition: 0.3s;
 }
 
 .btn-primary {
-  color: #061020;
-  background: #a9c9ff;
+    background: #a9b6ff;
+    color: #080b16;
 }
 
-.btn-primary:hover { background: white; }
+.btn-primary:hover {
+    background: #d0d7ff;
+    transform: translateY(-3px);
+}
 
 .btn-outline {
-  color: white;
-  border: 1px solid #384968;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
 }
 
-.btn-outline:hover { background: #14213a; }
+.btn-outline:hover {
+    background: rgba(255,255,255,0.08);
+}
 
-/* Jupiter */
+/* JUPITER */
+
+.jupiter-container {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(43vw, 480px);
+    aspect-ratio: 1;
+}
 
 .jupiter {
-  position: absolute;
-  width: min(58vw, 680px);
-  aspect-ratio: 1;
-  right: -10%;
-  top: 15%;
-  border-radius: 50%;
-  background:
-    repeating-linear-gradient(
-      176deg,
-      transparent 0 13px,
-      #b78b62 14px 20px,
-      #e4c49a 21px 27px,
-      #6e4935 28px 33px,
-      #d9b78b 34px 41px,
-      transparent 42px 53px
-    ),
-    radial-gradient(circle at 35% 30%, #e4c79c, #8a5b43 65%, #21161a);
-  box-shadow:
-    inset -70px -30px 110px #050713,
-    inset 20px 10px 50px #f2d4a755,
-    0 0 100px #ba855933;
-  animation: float 10s ease-in-out infinite;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        linear-gradient(
+            180deg,
+            #d9b18b 0%,
+            #9e654b 13%,
+            #e2c1a0 23%,
+            #b97853 34%,
+            #e7c4a0 45%,
+            #8b4d37 55%,
+            #d8a77f 65%,
+            #a86c50 77%,
+            #e2bc96 88%,
+            #986449 100%
+        );
+    box-shadow:
+        -30px 0 70px rgba(80, 50, 130, 0.15),
+        30px 0 80px rgba(210, 150, 100, 0.10),
+        inset -35px 0 70px rgba(0,0,0,0.55);
+    position: relative;
+    overflow: hidden;
+}
+
+.jupiter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            rgba(255,255,255,0.08) 8px,
+            transparent 17px,
+            rgba(0,0,0,0.10) 24px
+        );
+    border-radius: 50%;
 }
 
 .jupiter::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 25% 22%, #fff2 0%, transparent 40%);
+    content: "";
+    position: absolute;
+    width: 30%;
+    height: 15%;
+    background: #a65f48;
+    border-radius: 50%;
+    top: 58%;
+    left: 42%;
+    box-shadow: inset 0 -5px 10px rgba(0,0,0,0.2);
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-16px); }
-}
-
-/* Orbit accents */
-
-.orbit {
-  position: absolute;
-  width: 75vw;
-  height: 30vw;
-  right: -17%;
-  top: 32%;
-  border: 1px solid #a3c6ff19;
-  border-radius: 50%;
-  transform: rotate(-24deg);
-}
-
-/* Sections */
+/* SECTION */
 
 section {
-  padding: 100px 8%;
+    padding: 110px 8%;
+}
+
+.section-label {
+    color: #a9b6ff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 20px;
 }
 
 .section-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(35px, 5vw, 55px);
-  font-weight: 500;
-  letter-spacing: -2px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 500;
+    margin-bottom: 25px;
 }
 
-.section-desc {
-  color: #a7b4cd;
-  line-height: 1.8;
-  margin-top: 15px;
-  max-width: 580px;
+.section-text {
+    color: #aab0c1;
+    line-height: 1.9;
+    max-width: 750px;
+    font-size: 16px;
 }
 
-.moons {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
-  margin-top: 75px;
+/* WORLDS */
+
+.worlds-section {
+    background: #080b13;
+}
+
+.worlds-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 55px;
+}
+
+.world-card {
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 25px;
+    background: rgba(255,255,255,0.025);
+    transition: 0.4s;
+}
+
+.world-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(169,182,255,0.4);
+    background: rgba(255,255,255,0.04);
 }
 
 .moon {
-  text-align: center;
-  position: relative;
-  transition: .4s;
-}
-
-.moon:hover { transform: translateY(-8px); }
-
-.moon-sphere {
-  width: min(100%, 210px);
-  aspect-ratio: 1;
-  margin: auto;
-  border-radius: 50%;
-  position: relative;
-  box-shadow: inset -25px -20px 35px #02040b99;
-  transition: .5s;
-}
-
-.moon:hover .moon-sphere {
-  box-shadow: inset -20px -20px 30px #02040b66, 0 0 35px #829dff22;
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+    margin: 10px auto 30px;
+    box-shadow: inset -20px -15px 30px rgba(0,0,0,0.5);
 }
 
 .io {
-  background:
-    radial-gradient(circle at 30% 24%, #ffe79d, transparent 20%),
-    radial-gradient(circle at 60% 70%, #d56d26, transparent 30%),
-    radial-gradient(circle at 40% 65%, #ad3b19, transparent 25%),
-    radial-gradient(circle at 70% 35%, #fff1a0, transparent 22%),
-    #d8ad48;
+    background:
+        radial-gradient(circle at 30% 30%, #ffe8a1, transparent 18%),
+        radial-gradient(circle at 70% 60%, #d95d25, transparent 25%),
+        radial-gradient(circle at 40% 70%, #ffbb4a, transparent 20%),
+        #c99442;
 }
 
 .europa {
-  background:
-    radial-gradient(circle at 30% 30%, #f4f0df, transparent 25%),
-    repeating-linear-gradient(145deg, transparent 0 13px, #98604b88 14px 17px, transparent 18px 28px),
-    radial-gradient(circle, #d9d5c9, #827d76);
+    background:
+        repeating-linear-gradient(135deg, #e8d9c5 0 4px, #a9b5c8 5px 7px, #d9cbb8 8px 15px);
 }
 
 .ganymede {
-  background:
-    radial-gradient(circle at 35% 25%, #d8c8a6, transparent 28%),
-    radial-gradient(circle at 65% 60%, #746d61, transparent 32%),
-    repeating-linear-gradient(35deg, #8f8575 0 7px, #b8aa91 8px 14px, #5c564e 15px 19px);
+    background:
+        radial-gradient(circle at 35% 30%, #9aa9b8, transparent 20%),
+        radial-gradient(circle at 70% 70%, #596a7c, transparent 30%),
+        #7b8995;
 }
 
 .callisto {
-  background:
-    radial-gradient(circle at 30% 35%, #b6a797, transparent 20%),
-    radial-gradient(circle at 70% 60%, #544e49, transparent 25%),
-    repeating-radial-gradient(circle at 45% 50%, #8b8175 0 3px, #665e57 4px 8px, #a39788 9px 13px);
+    background:
+        radial-gradient(circle at 25% 25%, #d0b5a0, transparent 15%),
+        radial-gradient(circle at 65% 50%, #8c7668, transparent 20%),
+        #6f6259;
 }
 
-.moon h3 {
-  margin-top: 24px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 23px;
-  font-weight: 500;
+.world-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 12px;
 }
 
-.moon p {
-  color: #9caac5;
-  font-size: 13px;
-  line-height: 1.7;
-  margin: 12px auto;
-  max-width: 230px;
+.world-card p {
+    color: #aab0c1;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
-.moon small {
-  color: #87b5ff;
-  letter-spacing: 2px;
-  font-size: 10px;
-  text-transform: uppercase;
-}
+/* INITIATIVES */
 
-/* About */
-
-.about {
-  background: linear-gradient(180deg, transparent, #0b1020aa, transparent);
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  align-items: center;
-}
-
-.about-visual {
-  min-height: 390px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.earth {
-  width: 300px;
-  max-width: 80%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 30% 30%, #75d4ff, transparent 35%),
-    radial-gradient(circle at 60% 65%, #2875bd, transparent 35%),
-    radial-gradient(circle at 40% 60%, #68a56a, transparent 25%),
-    #13508e;
-  box-shadow: inset -50px -25px 80px #020610, 0 0 90px #3c8be633;
-}
-
-.about-visual::before {
-  content: "";
-  position: absolute;
-  width: 360px;
-  height: 360px;
-  border: 1px solid #80b5ff33;
-  border-radius: 50%;
-}
-
-.about-visual::after {
-  content: "";
-  position: absolute;
-  width: 410px;
-  height: 410px;
-  border: 1px solid #80b5ff14;
-  border-radius: 50%;
-}
-
-.about-text p {
-  color: #a8b5ce;
-  line-height: 1.9;
-  margin-top: 20px;
-}
-
-/* Initiatives */
-
-.initiatives {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  margin-top: 55px;
+.initiatives-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 50px;
 }
 
 .initiative {
-  padding: 30px 0;
-  border-top: 1px solid #263650;
-}
-
-.initiative .number {
-  color: #8fb7ff;
-  letter-spacing: 3px;
-  font-size: 11px;
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: linear-gradient(145deg, #101523, #080b13);
 }
 
 .initiative h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 23px;
-  font-weight: 500;
-  margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 15px;
 }
 
 .initiative p {
-  color: #a7b4cc;
-  line-height: 1.8;
-  margin-top: 12px;
-  font-size: 14px;
+    color: #aab0c1;
+    line-height: 1.8;
+    font-size: 14px;
 }
 
-/* Competition */
+/* COMPETITIONS */
 
-.competition {
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  padding-top: 110px;
-  padding-bottom: 110px;
+.competition-section {
+    background:
+        radial-gradient(circle at 80% 50%, rgba(95, 105, 190, 0.12), transparent 35%),
+        #080b13;
 }
 
-.competition .section-desc {
-  margin: 20px auto;
+.competition-box {
+    border: 1px solid rgba(169,182,255,0.2);
+    padding: 55px;
+    border-radius: 25px;
+    margin-top: 40px;
+    background: rgba(255,255,255,0.025);
 }
 
-.competition h2 span { color: #8eb6ff; }
+.competition-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 45px);
+    margin-bottom: 20px;
+}
+
+.competition-box p {
+    color: #aab0c1;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+.status {
+    display: inline-block;
+    margin-bottom: 25px;
+    padding: 8px 15px;
+    border-radius: 50px;
+    border: 1px solid rgba(169,182,255,0.3);
+    color: #a9b6ff;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* FOOTER */
 
 footer {
-  padding: 35px 8%;
-  border-top: 1px solid #18243a;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  color: #71809d;
-  font-size: 12px;
+    padding: 50px 8%;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    background: #05070d;
 }
 
-footer .logo { color: white; font-size: 19px; }
-
-@media(max-width: 850px) {
-  .navlinks { gap: 15px; }
-  .navlinks a { font-size: 11px; }
-  .jupiter { width: 75vw; right: -35%; top: 22%; opacity: .8; }
-  .hero-text { max-width: 530px; }
-  .moons { grid-template-columns: repeat(2, 1fr); row-gap: 50px; }
-  .about-grid { grid-template-columns: 1fr; gap: 40px; }
-  .about-visual { min-height: 330px; }
-  .initiatives { grid-template-columns: 1fr; gap: 10px; }
+footer p {
+    color: #777f91;
+    font-size: 13px;
+    line-height: 1.8;
 }
 
-@media(max-width: 520px) {
-  nav { padding: 20px 6%; }
-  .logo { font-size: 20px; letter-spacing: 3px; }
-  .navlinks { gap: 11px; }
-  .navlinks a { font-size: 10px; }
-  .hero { padding: 140px 7% 70px; min-height: 94vh; }
-  h1 { font-size: 55px; letter-spacing: -3px; }
-  .hero-text p { font-size: 14px; }
-  .jupiter { width: 90vw; right: -48%; top: 30%; opacity: .55; }
-  .orbit { width: 110vw; right: -40%; top: 45%; }
-  section { padding: 75px 7%; }
-  .moons { gap: 40px 20px; }
-  .moon-sphere { width: 135px; }
-  .moon h3 { font-size: 19px; }
-  .moon p { font-size: 12px; }
-  .earth { width: 230px; }
-  .about-visual::before { width: 280px; height: 280px; }
-  .about-visual::after { width: 320px; height: 320px; }
-  footer { padding: 30px 7%; }
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .jupiter-container {
+        opacity: 0.35;
+        right: -10%;
+        width: 55vw;
+    }
+
+    .worlds-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .initiatives-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+        letter-spacing: 2px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .hero h1 {
+        font-size: 65px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .jupiter-container {
+        width: 75vw;
+        right: -25%;
+        opacity: 0.22;
+    }
+
+    section {
+        padding: 80px 6%;
+    }
+
+    .worlds-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .world-card {
+        padding: 30px;
+    }
+
+    .competition-box {
+        padding: 30px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="stars"></div>
-
+<!-- NAVIGATION -->
 <nav>
-  <div class="logo">VY<span>O</span>MA</div>
-  <ul class="navlinks">
-    <li><a href="#about">About</a></li>
-    <li><a href="#worlds">Worlds</a></li>
-    <li><a href="#initiatives">Initiatives</a></li>
-  </ul>
+    <div class="logo">VYOMA</div>
+
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#worlds">Worlds</a></li>
+        <li><a href="#initiatives">Initiatives</a></li>
+        <li><a href="competitions.html">Competitions</a></li>
+    </ul>
 </nav>
 
+<!-- HERO -->
 <header class="hero">
-  <div class="orbit"></div>
-  <div class="jupiter"></div>
 
-  <div class="hero-text">
-    <div class="eyebrow">Student Astronomy Society</div>
-    <h1>Beyond the<br><span>boundaries</span><br>of Earth.</h1>
-    <p>
-      A community of curious minds exploring the cosmos,
-      discovering new worlds, and finding our place among the stars.
-    </p>
-    <div class="buttons">
-      <a href="#about" class="btn btn-primary">Explore Vyoma</a>
-      <a href="#initiatives" class="btn btn-outline">Our Initiatives</a>
+    <div class="hero-content">
+        <div class="eyebrow">An Astronomy Society</div>
+
+        <h1>Beyond<br><span>the Stars.</span></h1>
+
+        <p>
+            A universe of curiosity, exploration and imagination.
+            Vyoma brings together young minds who look beyond the
+            ordinary and seek to understand the extraordinary universe.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#worlds" class="btn btn-primary">Explore the Cosmos</a>
+            <a href="competitions.html" class="btn btn-outline">Discover Competitions</a>
+        </div>
     </div>
-  </div>
+
+    <div class="jupiter-container">
+        <div class="jupiter"></div>
+    </div>
+
 </header>
 
-<section id="about" class="about">
-  <div class="about-grid">
-    <div class="about-visual">
-      <div class="earth"></div>
-    </div>
+<!-- ABOUT -->
+<section id="about">
 
-    <div class="about-text">
-      <div class="eyebrow">Our Universe Begins Here</div>
-      <h2 class="section-title">Curiosity has<br>no boundaries.</h2>
-      <p>
-        Vyoma is a student-led astronomy society built for those
-        who look up and wonder. From observing the night sky
-        to exploring the mysteries of distant galaxies, we bring
-        science, imagination and discovery together.
-      </p>
-      <p>
-        We believe every great discovery begins with a question.
-        And every question can take us a little farther into the universe.
-      </p>
-    </div>
-  </div>
+    <div class="section-label">Our Universe</div>
+
+    <h2 class="section-title">About Vyoma</h2>
+
+    <p class="section-text">
+        Vyoma is an astronomy society built around curiosity, scientific
+        thinking and the wonder of space. We explore celestial worlds,
+        learn about astronomical discoveries and create opportunities
+        for students to connect with the universe beyond Earth.
+    </p>
+
 </section>
 
-<section id="worlds">
-  <div class="eyebrow">Jupiter's fascinating moons</div>
-  <h2 class="section-title">Worlds of wonder.</h2>
-  <p class="section-desc">
-    Four remarkable moons. Four completely different worlds.
-    Each holding mysteries waiting to be explored.
-  </p>
+<!-- WORLDS -->
+<section id="worlds" class="worlds-section">
 
-  <div class="moons">
-    <div class="moon">
-      <div class="moon-sphere io"></div>
-      <h3>Io</h3>
-      <small>The volcanic world</small>
-      <p>A world of sulfur, fire and extraordinary volcanic activity.</p>
+    <div class="section-label">Jupiter's Moons</div>
+
+    <h2 class="section-title">Worlds Beyond Earth</h2>
+
+    <p class="section-text">
+        Four remarkable worlds orbiting Jupiter. Each one holds
+        mysteries, landscapes and possibilities of its own.
+    </p>
+
+    <div class="worlds-grid">
+
+        <div class="world-card">
+            <div class="moon io"></div>
+            <h3>Io</h3>
+            <p>
+                A volcanic world filled with extraordinary eruptions
+                and colourful landscapes.
+            </p>
+        </div>
+
+        <div class="world-card">
+            <div class="moon europa"></div>
+            <h3>Europa</h3>
+            <p>
+                An icy moon with a hidden ocean beneath its frozen
+                surface, making it one of the most intriguing worlds.
+            </p>
+        </div>
+
+        <div class="world-card">
+            <div class="moon ganymede"></div>
+            <h3>Ganymede</h3>
+            <p>
+                The largest moon in our Solar System, a world with
+                its own magnetic field.
+            </p>
+        </div>
+
+        <div class="world-card">
+            <div class="moon callisto"></div>
+            <h3>Callisto</h3>
+            <p>
+                An ancient crater-covered moon preserving a record
+                of billions of years of cosmic history.
+            </p>
+        </div>
+
     </div>
 
-    <div class="moon">
-      <div class="moon-sphere europa"></div>
-      <h3>Europa</h3>
-      <small>The icy ocean moon</small>
-      <p>An icy surface hiding a vast ocean beneath its frozen shell.</p>
-    </div>
-
-    <div class="moon">
-      <div class="moon-sphere ganymede"></div>
-      <h3>Ganymede</h3>
-      <small>The giant moon</small>
-      <p>The largest moon in the Solar System, even bigger than Mercury.</p>
-    </div>
-
-    <div class="moon">
-      <div class="moon-sphere callisto"></div>
-      <h3>Callisto</h3>
-      <small>The ancient world</small>
-      <p>A heavily cratered world preserving billions of years of history.</p>
-    </div>
-  </div>
 </section>
 
+<!-- INITIATIVES -->
 <section id="initiatives">
-  <div class="eyebrow">What we do</div>
-  <h2 class="section-title">Turning wonder<br>into discovery.</h2>
-  <p class="section-desc">
-    Bringing astronomy closer through exploration, creativity,
-    research and student participation.
-  </p>
 
-  <div class="initiatives">
-    <div class="initiative">
-      <div class="number">01 / EXPLORE</div>
-      <h3>Astronomy & Observation</h3>
-      <p>Discover celestial objects, explore astronomical events and learn to observe the universe.</p>
+    <div class="section-label">What We Do</div>
+
+    <h2 class="section-title">Our Initiatives</h2>
+
+    <div class="initiatives-grid">
+
+        <div class="initiative">
+            <h3>Cosmic Exploration</h3>
+            <p>
+                Discover planets, moons, galaxies and the fascinating
+                science behind our universe.
+            </p>
+        </div>
+
+        <div class="initiative">
+            <h3>Scientific Curiosity</h3>
+            <p>
+                Encourage observation, research, questions and
+                scientific thinking.
+            </p>
+        </div>
+
+        <div class="initiative">
+            <h3>Creative Astronomy</h3>
+            <p>
+                Express the universe through ideas, writing,
+                projects and imagination.
+            </p>
+        </div>
+
     </div>
 
-    <div class="initiative">
-      <div class="number">02 / CREATE</div>
-      <h3>Student Projects</h3>
-      <p>Ideas, models, research, creative science and student-led explorations.</p>
-    </div>
-
-    <div class="initiative">
-      <div class="number">03 / DISCOVER</div>
-      <h3>Space Challenges</h3>
-      <p>Participate in astronomy competitions, international opportunities and scientific challenges.</p>
-    </div>
-  </div>
 </section>
 
-<section class="competition">
-  <div class="eyebrow">Vyoma presents</div>
-  <h2 class="section-title">Give the Universe<br><span>a Voice.</span></h2>
-  <p class="section-desc">
-    Every star tells a story. Every mind has an idea.
-    Create a tagline that captures the wonder of the universe.
-  </p>
-  <div class="buttons" style="justify-content:center">
-    <a href="#footer" class="btn btn-primary">Discover Vyoma</a>
-  </div>
+<!-- COMPETITIONS -->
+<section id="competitions" class="competition-section">
+
+    <div class="section-label">Student Opportunities</div>
+
+    <h2 class="section-title">Competitions</h2>
+
+    <div class="competition-box">
+
+        <div class="status">REGISTRATION · COMING SOON</div>
+
+        <h3>Give the Universe a Voice</h3>
+
+        <p>
+            A space for young minds to share their ideas, creativity
+            and perspectives about the universe. Discover upcoming
+            competitions, participation opportunities and announcements
+            through Vyoma.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="competitions.html" class="btn btn-primary">
+                Explore Competition
+            </a>
+        </div>
+
+    </div>
+
 </section>
 
+<!-- FOOTER -->
 <footer id="footer">
-  <div class="logo">VY<span>O</span>MA</div>
-  <div>Exploring the universe, one question at a time.</div>
-  <div>Student Astronomy Society</div>
+
+    <div class="footer-logo">VYOMA</div>
+
+    <p>
+        Explore. Discover. Imagine.<br>
+        An Astronomy Society.
+    </p>
+
+    <p style="margin-top:20px;">
+        © 2026 Vyoma Astronomy Society
+    </p>
+
 </footer>
 
 </body>
