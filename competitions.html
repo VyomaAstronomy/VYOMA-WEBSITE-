@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vyoma | Competitions</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:#030611;
+  color:#f4f6ff;
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+  radial-gradient(ellipse at 75% 15%,#1b2850 0%,transparent 35%),
+  radial-gradient(ellipse at 15% 70%,#16102d 0%,transparent 40%),
+  #030611;
+}
+.stars{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+  radial-gradient(1px 1px at 12% 20%,white 50%,transparent),
+  radial-gradient(1px 1px at 32% 70%,#b8d5ff 50%,transparent),
+  radial-gradient(2px 2px at 78% 40%,white 50%,transparent),
+  radial-gradient(1px 1px at 60% 15%,white 50%,transparent),
+  radial-gradient(1px 1px at 90% 80%,#b8d5ff 50%,transparent);
+  background-size:320px 320px;
+}
+nav{
+  padding:24px 8%;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid #ffffff0d;
+}
+.logo{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:24px;letter-spacing:5px;font-weight:600;
+}
+.logo span{color:#94baff}
+nav a{
+  color:#b9c6df;text-decoration:none;font-size:13px;
+}
+nav a:hover{color:white}
+.hero{
+  min-height:72vh;padding:100px 8%;
+  display:flex;align-items:center;position:relative;overflow:hidden;
+}
+.hero-content{max-width:650px;position:relative;z-index:2}
+.eyebrow{
+  color:#91b7ff;font-size:11px;letter-spacing:4px;
+  text-transform:uppercase;margin-bottom:22px;
+}
+h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(48px,8vw,88px);
+  line-height:1.04;letter-spacing:-4px;font-weight:500;
+}
+h1 span{color:#94baff}
+.hero p{
+  color:#a9b7d0;max-width:480px;
+  line-height:1.9;margin-top:24px;font-size:15px;
+}
+.jupiter{
+  position:absolute;right:-10%;top:8%;
+  width:min(55vw,600px);aspect-ratio:1;border-radius:50%;
+  background:
+  repeating-linear-gradient(175deg,
+  #e5c69a 0 12px,#9a674c 13px 20px,
+  #d7ad7e 21px 28px,#72503e 29px 37px,
+  #cba47b 38px 48px);
+  box-shadow:inset -85px -35px 100px #02040c,
+  0 0 90px #b88d5b22;
+  opacity:.78;
+}
+.jupiter:after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 25% 25%,#fff3,transparent 42%);
+}
+.btn{
+  display:inline-block;margin-top:30px;padding:14px 25px;
+  border-radius:30px;background:#a9c9ff;color:#061020;
+  text-decoration:none;font-size:13px;font-weight:600;
+  transition:.3s;
+}
+.btn:hover{background:#fff;transform:translateY(-2px)}
+section{padding:75px 8%}
+.title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(32px,5vw,54px);
+  font-weight:500;letter-spacing:-2px;
+}
+.desc{color:#a8b5ce;line-height:1.8;margin-top:15px;max-width:600px}
+.competition{
+  margin-top:55px;padding:45px 0;
+  border-top:1px solid #27344b;
+  border-bottom:1px solid #27344b;
+  position:relative;
+}
+.competition-label{
+  color:#92b8ff;font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;
+}
+.competition h2{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(35px,6vw,65px);
+  line-height:1.1;letter-spacing:-2px;
+  margin-top:20px;font-weight:500;
+}
+.competition h2 span{color:#9bbfff}
+.competition p{
+  color:#aab8d0;max-width:600px;line-height:1.9;margin-top:20px;
+}
+.status{
+  display:inline-block;margin-top:28px;
+  border:1px solid #4c638a;padding:9px 15px;
+  border-radius:30px;color:#b9d0ff;font-size:12px;
+}
+.info{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:30px;margin-top:55px;
+}
+.info-item{padding:25px 0;border-top:1px solid #27344b}
+.info-item small{color:#8eaff0;letter-spacing:2px;text-transform:uppercase}
+.info-item h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:21px;font-weight:500;margin-top:15px;
+}
+.info-item p{color:#aab8d0;line-height:1.8;font-size:14px;margin-top:12px}
+.rules{margin-top:55px}
+.rules ul{list-style:none;margin-top:25px}
+.rules li{
+  padding:16px 0;border-bottom:1px solid #ffffff10;
+  color:#c3cce0;line-height:1.7;
+}
+.rules li:before{content:"✦";color:#92b8ff;margin-right:13px}
+.upcoming{
+  margin-top:70px;padding:35px 0;
+  border-top:1px solid #27344b;
+}
+.upcoming p{color:#9fadc7;margin-top:15px;line-height:1.8}
+footer{
+  padding:30px 8%;border-top:1px solid #1a263b;
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  color:#75839d;font-size:12px;
+}
+@media(max-width:750px){
+  .hero{min-height:75vh;padding:100px 7% 70px}
+  .jupiter{width:80vw;right:-40%;top:20%;opacity:.5}
+  h1{letter-spacing:-3px}
+  section{padding:65px 7%}
+  .info{grid-template-columns:1fr;gap:10px}
+  nav{padding:20px 7%}
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<nav>
+  <div class="logo">VY<span>O</span>MA</div>
+  <a href="index.html">← Back to Home</a>
+</nav>
+
+<header class="hero">
+  <div class="jupiter"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Vyoma · Student Astronomy Society</div>
+    <h1>Where curiosity<br>becomes <span>competition.</span></h1>
+    <p>
+      Discover challenges, express your ideas, explore the universe
+      and turn your curiosity into something extraordinary.
+    </p>
+    <a href="#current" class="btn">Explore Competition ↓</a>
+  </div>
+</header>
+
+<section id="current">
+  <div class="eyebrow">Featured competition</div>
+  <h2 class="title">Your ideas deserve<br>their own universe.</h2>
+  <p class="desc">
+    Vyoma brings students together through creativity, astronomy,
+    imagination and scientific exploration.
+  </p>
+
+  <div class="competition">
+    <div class="competition-label">First Vyoma challenge</div>
+    <h2>Give the Universe<br><span>a Voice.</span></h2>
+    <p>
+      If the universe could speak, what would it say?
+      Create an original tagline capturing the mystery,
+      beauty or wonder of space. Let your words travel
+      beyond Earth.
+    </p>
+    <div class="status">Registration · Coming Soon</div>
+  </div>
+
+  <div class="info">
+    <div class="info-item">
+      <small>01 · Challenge</small>
+      <h3>Create a tagline</h3>
+      <p>Write an original, memorable line inspired by astronomy and the universe.</p>
+    </div>
+    <div class="info-item">
+      <small>02 · Participation</small>
+      <h3>Student creativity</h3>
+      <p>Open to eligible students. Official eligibility and categories will be announced.</p>
+    </div>
+    <div class="info-item">
+      <small>03 · Timeline</small>
+      <h3>Dates announced soon</h3>
+      <p>Registration dates and submission deadline will be published here.</p>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="eyebrow">Before you participate</div>
+    <h2 class="title">Competition guidelines</h2>
+    <ul>
+      <li>Entries must be original and created by the participant.</li>
+      <li>Keep the tagline relevant to astronomy, space or the universe.</li>
+      <li>Respect the announced word limit and submission guidelines.</li>
+      <li>Only submit entries through the official registration portal once it opens.</li>
+      <li>Detailed rules and judging criteria will be announced with registration.</li>
+    </ul>
+  </div>
+
+  <div class="upcoming">
+    <div class="eyebrow">Beyond this challenge</div>
+    <h2 class="title">More cosmic challenges<br>are on the horizon.</h2>
+    <p>
+      Astronomy quizzes, creative challenges, observation activities,
+      student projects and more. Stay tuned for announcements from Vyoma.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">VY<span>O</span>MA</div>
+  <div>Exploring the universe, one question at a time.</div>
+  <div>Student Astronomy Society</div>
+</footer>
+
+</body>
+</html>
