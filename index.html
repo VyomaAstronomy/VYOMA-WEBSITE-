@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vyoma | Student Astronomy Society</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #070b18;
+      color: #f4f6ff;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1d2940;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      color: #8ecaff;
+    }
+
+    nav a {
+      color: #c6d3e8;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 50px 20px;
+      background:
+        radial-gradient(circle at 50% 40%,
+        #172b55 0%, #0b1227 40%, #070b18 75%);
+    }
+
+    .badge {
+      border: 1px solid #527dbb;
+      color: #9bcaff;
+      padding: 9px 18px;
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(55px, 12vw, 100px);
+      letter-spacing: 12px;
+      margin-bottom: 15px;
+      color: #ffffff;
+    }
+
+    .hero h2 {
+      font-size: clamp(20px, 4vw, 30px);
+      font-weight: normal;
+      color: #9ccaff;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #b8c5da;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .buttons {
+      margin-top: 35px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 14px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .primary {
+      background: #75baff;
+      color: #07101f;
+    }
+
+    .secondary {
+      border: 1px solid #56749c;
+      color: #dceaff;
+    }
+
+    section {
+      padding: 70px 8%;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #9ccaff;
+    }
+
+    section p {
+      color: #bac7da;
+      line-height: 1.8;
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .competition {
+      background: #101a30;
+      border: 1px solid #243a60;
+      border-radius: 18px;
+      padding: 35px 25px;
+      max-width: 800px;
+      margin: 30px auto 0;
+    }
+
+    .competition h3 {
+      font-size: 26px;
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid #1d2940;
+      color: #7e91ad;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav a {
+        margin: 0 8px;
+      }
+
+      .hero h1 {
+        letter-spacing: 6px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">VYOMA</div>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#competition">Competition</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="badge">STUDENT ASTRONOMY SOCIETY</div>
+
+    <h1>VYOMA</h1>
+
+    <h2>Beyond the Boundaries of Earth</h2>
+
+    <p>
+      A student-led astronomy society dedicated to exploring the cosmos,
+      discovering the unknown, and bringing the universe closer to curious minds.
+    </p>
+
+    <div class="buttons">
+      <a href="#competition" class="btn primary">
+        Explore Competition
+      </a>
+
+      <a href="#about" class="btn secondary">
+        Discover Vyoma
+      </a>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>Our Universe. Our Curiosity.</h2>
+
+    <p>
+      Vyoma is a student astronomy society where curiosity meets exploration.
+      Through astronomical research, citizen science, observation, and
+      collaborative projects, we seek to understand the universe beyond
+      what we see.
+    </p>
+  </section>
+
+  <section id="competition">
+    <h2>Our First Initiative</h2>
+
+    <div class="competition">
+      <h3>Vyoma Tagline Competition</h3>
+
+      <p>
+        Every great discovery begins with a thought.
+        Every great journey begins with a dream.
+        Give the universe a voice through your words.
+      </p>
+
+      <div class="buttons">
+        <a href="#" class="btn primary">
+          Registration Opening Soon
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    VYOMA · Student Astronomy Society
+    <br><br>
+    Exploring the universe, one curiosity at a time.
+  </footer>
+
+</body>
+</html>
+
